@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>פרומו - תערוכת לאקי בלוק עליות</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&family=Heebo:wght@900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: #000;
+            color: white;
+            overflow: hidden;
+            margin: 0;
+        }
+        .pixel-font { font-family: 'Heebo', sans-serif; }
+
+        /* סצנות */
+        .scene {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            pointer-events: none;
+            text-align: center;
+            z-index: 10;
+        }
+        .scene.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* רקע תמונות משתנה */
+        #bg-gallery {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+        #bg-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.3) blur(2px);
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        #bg-gallery img.active { opacity: 1; }
+
+        /* אנימציות טקסט */
+        .zoom-in { animation: zoomIn 4s forwards; }
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* קוביית לאקי בלוק קופצת */
+        .lucky-bounce {
+            width: 150px;
+            height: 150px;
+            background: #fbbf24;
+            border: 8px solid #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            font-weight: 900;
+            box-shadow: 0 10px 0 #92400e;
+            animation: bounce 0.6s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-30px); }
+        }
+
+        /* זיקוקים/קונפטי */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #fff;
+            animation: fall 3s linear infinite;
+            z-index: 20;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #fbbf24, #f472b6, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #fbbf24, #f59e0b);
+            color: black;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-weight: 800;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 1.5rem;
+        }
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(251, 191, 36, 0.8);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- רקע תמונות דינמי -->
+    <div id="bg-gallery">
+        <img src="https://upload.wikimedia.org/wikipedia/pt/9/9c/Minecraft_capa.png" class="active">
+        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1612036782180-6f0b6cd846fe?w=800&q=80">
+        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=800&q=80">
+        <img src="https://cdn.mos.cms.futurecdn.net/Xicd5CZywqA9VRBoNvBMC7.jpg">
+    </div>
+
+    <!-- סצנה 1: פתיח -->
+    <div class="scene" id="scene1">
+        <div class="zoom-in">
+            <h2 class="text-4xl mb-4 font-bold">בית ספר "עליות" גאה להציג...</h2>
+            <h1 class="text-7xl md:text-9xl font-black gradient-text pixel-font italic">LUCKY BLOCK</h1>
+            <h1 class="text-5xl md:text-7xl font-black mt-2">EXPO 2026</h1>
+        </div>
+    </div>
+
+    <!-- סצנה 2: הקובייה -->
+    <div class="scene" id="scene2">
+        <div class="lucky-bounce mb-10 text-black">?</div>
+        <h2 class="text-5xl font-black">מה מסתתר בתוך הקובייה?</h2>
+        <p class="text-2xl mt-4 opacity-80">פרויקטים מדהימים בסקראץ' שיצרו התלמידים</p>
+    </div>
+
+    <!-- סצנה 3: שמות התלמידים -->
+    <div class="scene" id="scene3">
+        <h2 class="text-4xl font-bold mb-4 drop-shadow-lg">היוצרים המוכשרים שלנו:</h2>
+        <h3 class="text-3xl text-pink-400 font-black mb-8 pixel-font drop-shadow-md">תלמידי בית ספר עליות מכיתה ד-ו</h3>
+        <div id="names-scroll" class="text-6xl font-black text-yellow-400 h-24 flex items-center justify-center drop-shadow-2xl">
+            <!-- שמות יתחלפו כאן ב-JS -->
+        </div>
+    </div>
+
+    <!-- סצנה 4: המורה המוביל -->
+    <div class="scene" id="scene4">
+        <div class="p-10 border-4 border-yellow-400 rounded-3xl bg-black/60 backdrop-blur-md">
+            <h2 class="text-2xl mb-2">בהובלת המורה</h2>
+            <h1 class="text-6xl font-black text-yellow-400">אהוד מלכה</h1>
+            <p class="text-xl mt-4">שהפך דמיון למציאות דיגיטלית 🚀</p>
+        </div>
+    </div>
+
+    <!-- סצנה 5: סיום/קריאה לפעולה -->
+    <div class="scene" id="scene5">
+        <h1 class="text-6xl font-black mb-4 drop-shadow-lg">פורים שמח! 🎭</h1>
+        <h2 class="text-3xl mb-4">בואו לבקר בתערוכה האינטראקטיבית</h2>
+        
+        <div class="flex gap-4 mb-8">
+            <div class="lucky-bounce text-black w-16 h-16 text-xl">?</div>
+            <div class="lucky-bounce text-black w-16 h-16 text-xl" style="animation-delay: 0.2s">?</div>
+        </div>
+
+        <div class="mt-4">
+            <p class="text-xl mb-2 opacity-90">לצפייה בכל העבודות:</p>
+            <a href="https://ehudbengurion.github.io/lucky-block-expo/" target="_blank" class="cta-button">
+                כניסה לאתר התערוכה 🌐
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const students = ["עמית", "שיר", "אריאל", "ליאם", "עומר", "נתנאל", "אביב", "אגם", "עתי", "עדי", "מיקה", "מיכאל", "איתי", "אושר", "שירה", "רום", "רון", "יונתן", "עלמה", "דילן", "אלמוג", "אורי", "גיל", "אמה", "מיה", "הילי", "אייל", "נדב", "נריה", "נועם", "לביא", "נליה", "זיו"];
+        
+        function createConfetti() {
+            for(let i=0; i<80; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+                c.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                c.style.opacity = Math.random();
+                document.body.appendChild(c);
+            }
+        }
+
+        let sceneIdx = 1;
+        const totalScenes = 5;
+
+        function rotateBackground() {
+            const images = document.querySelectorAll('#bg-gallery img');
+            let currentImg = 0;
+            return setInterval(() => {
+                images[currentImg].classList.remove('active');
+                currentImg = (currentImg + 1) % images.length;
+                images[currentImg].classList.add('active');
+            }, 3000);
+        }
+
+        function nextScene() {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            const current = document.getElementById('scene' + sceneIdx);
+            
+            if (current) {
+                current.classList.add('active');
+                
+                if(sceneIdx >= 2 && sceneIdx <= 4) {
+                    document.getElementById('bg-gallery').style.opacity = "1";
+                } else {
+                    document.getElementById('bg-gallery').style.opacity = "0";
+                }
+
+                if(sceneIdx === 3) startNamesScroll();
+                if(sceneIdx === 5) createConfetti();
+            }
+
+            if (sceneIdx < totalScenes) {
+                sceneIdx++;
+                setTimeout(nextScene, 6000); 
+            } else {
+                setTimeout(() => {
+                    const scene5 = document.getElementById('scene5');
+                    if (!document.getElementById('replay-btn')) {
+                        const btn = document.createElement('button');
+                        btn.id = 'replay-btn';
+                        btn.className = 'mt-8 underline text-yellow-400 hover:text-white transition-colors block mx-auto';
+                        btn.innerText = 'נגן שוב 🔄';
+                        btn.onclick = () => window.location.reload();
+                        scene5.appendChild(btn);
+                    }
+                }, 3000);
+            }
+        }
+
+        function startNamesScroll() {
+            const container = document.getElementById('names-scroll');
+            let i = 0;
+            const interval = setInterval(() => {
+                container.innerText = students[i];
+                i++;
+                if(i >= students.length) {
+                    if (sceneIdx === 3) i = 0; 
+                    else clearInterval(interval);
+                }
+            }, 600); 
+        }
+
+        window.onload = () => {
+            rotateBackground();
+            nextScene();
+        };
+    </script>
+</body>
+</html>
